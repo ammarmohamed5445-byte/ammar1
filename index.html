@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عمار محمد محمود | Ammar Mohamed Mahmoud — Executive Portfolio</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- QR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --font-display:'Readex Pro','Plus Jakarta Sans',sans-serif;
+  --font-body:'IBM Plex Sans Arabic','Plus Jakarta Sans',sans-serif;
+
+  /* Dark Amber (default) */
+  --bg:        #0a0705;
+  --bg-elev:   #120d09;
+  --bg-card:   rgba(22,16,12,.72);
+  --bg-glass:  rgba(20,14,10,.62);
+  --border:    rgba(217,119,54,.18);
+  --border-hi: rgba(217,119,54,.45);
+  --text:      #f7f3ef;
+  --text-mid:  #d6cfc7;
+  --text-dim:  #8a8078;
+  --accent:    #e08a3c;
+  --accent-2:  #f5a623;
+  --accent-soft:rgba(224,138,60,.14);
+  --glow:      rgba(224,138,60,.35);
+  --hero-grad: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(138,54,15,.35), transparent 70%);
+  --grid-line: rgba(255,255,255,.035);
+}
+
+[data-theme="light"]{
+  --bg:#f6f4f1; --bg-elev:#ffffff; --bg-card:rgba(255,255,255,.85);
+  --bg-glass:rgba(255,255,255,.75); --border:rgba(15,23,42,.1);
+  --border-hi:rgba(180,83,9,.4); --text:#1a1410; --text-mid:#3f3a34;
+  --text-dim:#6b645c; --accent:#b45309; --accent-2:#d97706;
+  --accent-soft:rgba(180,83,9,.1); --glow:rgba(180,83,9,.22);
+  --hero-grad: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(251,191,36,.18), transparent 70%);
+  --grid-line: rgba(15,23,42,.04);
+}
+
+[data-theme="royal"]{
+  --bg:#050a14; --bg-elev:#0a1220; --bg-card:rgba(13,24,46,.75);
+  --bg-glass:rgba(13,24,46,.62); --border:rgba(59,130,246,.22);
+  --border-hi:rgba(96,165,250,.5); --text:#f1f5f9; --text-mid:#cbd5e1;
+  --text-dim:#64748b; --accent:#3b82f6; --accent-2:#60a5fa;
+  --accent-soft:rgba(59,130,246,.14); --glow:rgba(59,130,246,.35);
+  --hero-grad: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(30,64,175,.4), transparent 70%);
+}
+
+[data-theme="emerald"]{
+  --bg:#04100c; --bg-elev:#071a14; --bg-card:rgba(9,28,22,.75);
+  --bg-glass:rgba(9,28,22,.62); --border:rgba(16,185,129,.22);
+  --border-hi:rgba(52,211,153,.5); --text:#ecfdf5; --text-mid:#a7f3d0;
+  --text-dim:#4b7a66; --accent:#10b981; --accent-2:#34d399;
+  --accent-soft:rgba(16,185,129,.14); --glow:rgba(16,185,129,.35);
+  --hero-grad: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(6,95,70,.4), transparent 70%);
+}
+
+[data-theme="purple"]{
+  --bg:#0b0612; --bg-elev:#140a1f; --bg-card:rgba(24,14,40,.75);
+  --bg-glass:rgba(24,14,40,.62); --border:rgba(168,85,247,.22);
+  --border-hi:rgba(192,132,252,.5); --text:#faf5ff; --text-mid:#d8b4fe;
+  --text-dim:#7e5a9e; --accent:#a855f7; --accent-2:#c084fc;
+  --accent-soft:rgba(168,85,247,.14); --glow:rgba(168,85,247,.35);
+  --hero-grad: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(107,33,168,.4), transparent 70%);
+}
+
+[dir="ltr"]{ --font-display:'Plus Jakarta Sans',sans-serif; --font-body:'Plus Jakarta Sans',sans-serif; }
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background .4s ease,color .4s ease;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,h5,h6,.font-display{ font-family:var(--font-display); letter-spacing:-.01em; }
+
+/* Subtle animated grid backdrop */
+body::before{
+  content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 30%, transparent 80%);
+}
+/* Ambient glow orbs */
+body::after{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(circle at 15% 10%, var(--accent-soft), transparent 35%),
+    radial-gradient(circle at 85% 20%, var(--accent-soft), transparent 30%);
+  opacity:.6;
+}
+
+::selection{ background:var(--accent); color:#fff; }
+
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(var(--accent),var(--accent-2));
+  border-radius:999px; border:2px solid var(--bg);
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.glass{
+  background:var(--bg-glass);
+  backdrop-filter:blur(20px) saturate(1.4);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  border:1px solid var(--border);
+}
+.card{
+  background:var(--bg-card);
+  backdrop-filter:blur(16px);
+  border:1px solid var(--border);
+  border-radius:1.5rem;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s, box-shadow .35s;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:''; position:absolute; inset:0; border-radius:inherit; padding:1px;
+  background:linear-gradient(135deg, transparent, var(--border-hi), transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity .35s; pointer-events:none;
+}
+.card:hover{ transform:translateY(-4px); box-shadow:0 20px 50px -20px rgba(0,0,0,.6); }
+.card:hover::before{ opacity:1; }
+
+.glow-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff; box-shadow:0 10px 30px -8px var(--glow);
+  transition:transform .25s, box-shadow .25s, filter .25s;
+}
+.glow-btn:hover{ transform:translateY(-2px); box-shadow:0 16px 40px -10px var(--glow); filter:brightness(1.08); }
+
+.chip{
+  background:var(--accent-soft);
+  border:1px solid var(--border-hi);
+  color:var(--accent-2);
+  border-radius:999px;
+  font-weight:600;
+  transition:all .25s;
+}
+.chip:hover{ background:var(--accent); color:#fff; }
+
+/* Text gradients */
+.grad-text{
+  background:linear-gradient(135deg,var(--text) 30%,var(--accent-2));
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.accent-text{ color:var(--accent-2) !important; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero-section{
+  background:var(--hero-grad);
+  position:relative;
+  overflow:hidden;
+}
+.hero-watermark{
+  position:absolute; inset-inline:0; top:14%;
+  text-align:center; pointer-events:none; z-index:0;
+  font-family:var(--font-display);
+  font-size:clamp(4rem,15vw,14rem);
+  font-weight:800; line-height:.85; letter-spacing:-.04em;
+  background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,0));
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  user-select:none;
+  animation:floatX 14s ease-in-out infinite;
+}
+[data-theme="light"] .hero-watermark{
+  background:linear-gradient(180deg, rgba(15,23,42,.07), rgba(15,23,42,0));
+  -webkit-background-clip:text; background-clip:text;
+}
+@keyframes floatX{
+  0%,100%{ transform:translateX(-3%) scale(1); }
+  50%{ transform:translateX(3%) scale(1.02); }
+}
+
+.portrait-frame{
+  position:relative;
+  width:clamp(220px,26vw,300px);
+  aspect-ratio:4/5;
+  border-radius:2rem;
+  padding:5px;
+  background:linear-gradient(135deg, var(--accent), transparent 40%, var(--accent-2));
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.8), 0 0 60px -20px var(--glow);
+  animation:portraitIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes portraitIn{
+  from{ opacity:0; transform:translateY(24px) scale(.96); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+.portrait-frame img{
+  width:100%; height:100%; object-fit:cover; object-position:top;
+  border-radius:1.7rem;
+  display:block;
+}
+.portrait-ring{
+  position:absolute; inset:-18px; border-radius:2.5rem;
+  border:1px dashed var(--border-hi);
+  opacity:.5; pointer-events:none;
+  animation:spinSlow 30s linear infinite;
+}
+@keyframes spinSlow{ to{ transform:rotate(360deg); } }
+
+/* Status dot */
+.pulse-dot{
+  width:8px; height:8px; border-radius:999px; background:var(--accent-2);
+  box-shadow:0 0 0 0 var(--glow);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 var(--glow); }
+  70%{ box-shadow:0 0 0 10px transparent; }
+  100%{ box-shadow:0 0 0 0 transparent; }
+}
+
+/* Social buttons */
+.social-btn{
+  width:52px; height:52px; border-radius:1.1rem;
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+.social-btn:hover{ transform:translateY(-4px) scale(1.06); }
+.social-btn svg{ width:24px; height:24px; fill:currentColor; }
+.social-fb{ background:#1877F2; box-shadow:0 10px 24px -6px rgba(24,119,242,.6); }
+.social-wa{ background:#25D366; box-shadow:0 10px 24px -6px rgba(37,211,102,.6); }
+.social-ig{
+  background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  box-shadow:0 10px 24px -6px rgba(214,36,159,.6);
+}
+.social-yt{ background:#FF0000; box-shadow:0 10px 24px -6px rgba(255,0,0,.55); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav-shell{
+  position:fixed; top:0; inset-inline:0; z-index:50;
+  padding:12px 16px;
+  transition:all .3s ease;
+}
+.nav-shell.scrolled{
+  background:var(--bg-glass);
+  backdrop-filter:blur(20px) saturate(1.5);
+  border-bottom:1px solid var(--border);
+  padding:8px 16px;
+}
+.nav-pill{
+  display:flex; align-items:center; gap:4px;
+  background:var(--bg-glass);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px;
+  box-shadow:0 8px 30px -12px rgba(0,0,0,.5);
+}
+.nav-link{
+  position:relative;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:600;
+  color:var(--text-dim);
+  transition:all .25s;
+  white-space:nowrap;
+}
+.nav-link:hover{ color:var(--text); background:rgba(255,255,255,.05); }
+.nav-link.active{
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px -6px var(--glow);
+}
+
+/* Mobile drawer */
+.mobile-drawer{
+  position:fixed; inset:0; z-index:60;
+  background:var(--bg);
+  transform:translateX(100%);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  overflow-y:auto;
+}
+[dir="ltr"] .mobile-drawer{ transform:translateX(-100%); }
+.mobile-drawer.open{ transform:translateX(0); }
+.mobile-nav-link{
+  display:flex; align-items:center; gap:14px;
+  padding:16px 20px;
+  border-radius:1rem;
+  font-weight:600;
+  color:var(--text-mid);
+  transition:all .25s;
+  border:1px solid transparent;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link.active{
+  background:var(--accent-soft);
+  border-color:var(--border-hi);
+  color:var(--accent-2);
+}
+
+/* ============================================================
+   PAGE TRANSITIONS
+   ============================================================ */
+.page-view{
+  animation:pageIn .45s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes pageIn{
+  from{ opacity:0; transform:translateY(16px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+
+/* Stagger reveal */
+.reveal{ opacity:0; transform:translateY(20px); animation:revealIn .6s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes revealIn{ to{ opacity:1; transform:translateY(0); } }
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.sec-eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.7rem; font-weight:700; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--accent-2);
+}
+.sec-eyebrow::before{
+  content:''; width:24px; height:1px; background:var(--accent);
+}
+.sec-title{
+  font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:800; color:var(--text);
+  margin-top:8px; line-height:1.15;
+}
+.sec-sub{
+  color:var(--text-dim); font-size:.875rem;
+  margin-top:10px; max-width:640px; line-height:1.7;
+}
+
+/* ============================================================
+   FILTERS (Segmented Control)
+   ============================================================ */
+.filter-bar{
+  display:flex; flex-wrap:wrap; gap:6px;
+  background:var(--bg-glass);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px;
+}
+.filter-btn{
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--text-dim);
+  transition:all .25s;
+  white-space:nowrap;
+}
+.filter-btn:hover{ color:var(--text); }
+.filter-btn.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;
+  box-shadow:0 6px 16px -6px var(--glow);
+}
+
+/* ============================================================
+   TIMELINE
+   ============================================================ */
+.timeline{
+  position:relative;
+  padding-inline-start:32px;
+}
+.timeline::before{
+  content:''; position:absolute; inset-inline-start:7px; top:8px; bottom:8px;
+  width:2px;
+  background:linear-gradient(180deg, var(--accent), transparent);
+}
+.timeline-item{ position:relative; padding-bottom:32px; }
+.timeline-item::before{
+  content:''; position:absolute; inset-inline-start:-32px; top:6px;
+  width:16px; height:16px; border-radius:999px;
+  background:var(--bg);
+  border:3px solid var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft);
+  transition:all .3s;
+}
+.timeline-item:hover::before{
+  background:var(--accent);
+  box-shadow:0 0 0 6px var(--accent-soft);
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-backdrop{
+  position:fixed; inset:0; z-index:70;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(10px);
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:24px;
+  overflow-y:auto;
+}
+.modal-backdrop.hidden{ display:none; }
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+.admin-sidebar{
+  background:var(--bg-elev);
+  border-inline-end:1px solid var(--border);
+}
+.admin-tab-btn{
+  display:flex; align-items:center; gap:12px;
+  width:100%; padding:11px 16px;
+  border-radius:.9rem;
+  font-size:.8rem; font-weight:600;
+  color:var(--text-dim);
+  transition:all .25s;
+  text-align:start;
+}
+.admin-tab-btn:hover{ background:rgba(255,255,255,.04); color:var(--text); }
+.admin-tab-btn.active{
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  color:#fff;
+  box-shadow:0 8px 20px -8px var(--glow);
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast{
+  padding:12px 20px;
+  border-radius:1rem;
+  font-size:.8rem; font-weight:600;
+  color:#fff;
+  box-shadow:0 12px 32px -8px rgba(0,0,0,.5);
+  animation:toastIn .35s cubic-bezier(.2,.8,.2,1);
+  pointer-events:auto;
+}
+.toast.success{ background:linear-gradient(135deg,#10b981,#059669); }
+.toast.error{ background:linear-gradient(135deg,#ef4444,#dc2626); }
+.toast.info{ background:linear-gradient(135deg,var(--accent),var(--accent-2)); }
+@keyframes toastIn{
+  from{ opacity:0; transform:translateY(-16px) scale(.95); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.no-scrollbar::-webkit-scrollbar{ display:none; }
+.no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+.line-clamp-2{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.line-clamp-3{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+
+/* Light theme text fixes */
+[data-theme="light"] .text-white{ color:var(--text) !important; }
+[data-theme="light"] .text-stone-300,
+[data-theme="light"] .text-stone-200{ color:var(--text-mid) !important; }
+[data-theme="light"] .text-stone-400{ color:var(--text-dim) !important; }
+[data-theme="light"] .bg-black\/40,
+[data-theme="light"] .bg-black\/50,
+[data-theme="light"] .bg-black\/30{ background:rgba(15,23,42,.04) !important; }
+
+/* Print */
+@media print{
+  body *{ visibility:hidden; }
+  #cv-print-area, #cv-print-area *{ visibility:visible; }
+  #cv-print-area{
+    position:fixed; inset:0; background:#fff !important; color:#000 !important;
+    padding:24px !important;
+  }
+  .no-print{ display:none !important; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+
+/* Focus rings */
+:focus-visible{
+  outline:2px solid var(--accent-2);
+  outline-offset:3px;
+  border-radius:.5rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="nav-shell no-print" id="main-header">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+
+    <!-- Brand + Back -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="header-back-btn" onclick="goBackPage()"
+        class="hidden glass px-3 py-1.5 rounded-full text-xs font-bold accent-text hover:bg-[var(--accent)] hover:text-white transition items-center gap-1.5 cursor-pointer">
+        <i class="fa-solid fa-arrow-right rtl:rotate-0 ltr:rotate-180 text-[10px]"></i>
+        <span data-i18n="btn_back">رجوع</span>
+      </button>
+
+      <a href="#home" dir="ltr" onclick="navigateTo('home', event)"
+         class="font-display text-lg font-bold tracking-tight flex items-center gap-1.5 shrink-0">
+        <span class="grad-text">AMMAR</span>
+        <span class="accent-text font-light italic">MAHMOUD</span>
+      </a>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex nav-pill" id="desktop-nav-links">
+      <a href="#home" data-page="home" onclick="navigateTo('home', event)" class="nav-link active">
+        <span data-i18n="nav_home">الرئيسية</span>
+      </a>
+      <a href="#projects" data-page="projects" onclick="navigateTo('projects', event)" class="nav-link">
+        <span data-i18n="nav_projects">مشاريعي</span>
+      </a>
+      <a href="#leadership" data-page="leadership" onclick="navigateTo('leadership', event)" class="nav-link">
+        <span data-i18n="nav_leadership">العمل العام</span>
+      </a>
+      <a href="#events" data-page="events" onclick="navigateTo('events', event)" class="nav-link">
+        <span data-i18n="nav_events">المؤتمرات</span>
+      </a>
+      <a href="#achievements" data-page="achievements" onclick="navigateTo('achievements', event)" class="nav-link">
+        <span data-i18n="nav_achievements">الإنجازات</span>
+      </a>
+      <a href="#media" data-page="media" onclick="navigateTo('media', event)" class="nav-link">
+        <span data-i18n="nav_media">الإعلام</span>
+      </a>
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="toggleLanguage()" class="glass px-3 py-1.5 rounded-full text-xs font-bold accent-text hover:bg-white/10 transition flex items-center gap-1.5 cursor-pointer">
+        <i class="fa-solid fa-globe text-[10px]"></i>
+        <span id="lang-label">EN</span>
+      </button>
+      <button onclick="openDigitalCardModal()" title="البطاقة الرقمية"
+        class="glass w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-mid)] hover:accent-text transition cursor-pointer">
+        <i class="fa-solid fa-qrcode text-xs"></i>
+      </button>
+      <a href="#contact" data-page="contact" onclick="navigateTo('contact', event)"
+         class="glow-btn hidden sm:inline-flex px-4 py-2 rounded-full text-xs font-bold">
+        <span data-i18n="nav_contact">تواصل معي</span>
+      </a>
+      <button onclick="toggleMobileDrawer()" class="lg:hidden glass w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-mid)] cursor-pointer">
+        <i class="fa-solid fa-bars text-sm"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MOBILE DRAWER
+     ============================================================ -->
+<div id="mobile-drawer" class="mobile-drawer lg:hidden no-print">
+  <div class="p-6 space-y-6">
+    <div class="flex items-center justify-between">
+      <div class="font-display text-lg font-bold" dir="ltr">
+        <span class="grad-text">AMMAR</span> <span class="accent-text font-light italic">MAHMOUD</span>
+      </div>
+      <button onclick="toggleMobileDrawer()" class="glass w-10 h-10 rounded-full flex items-center justify-center text-[var(--text-mid)] cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <nav class="space-y-2">
+      <a href="#home" data-page="home" onclick="navigateTo('home', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-house w-5"></i><span>الرئيسية</span>
+      </a>
+      <a href="#projects" data-page="projects" onclick="navigateTo('projects', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-rocket w-5"></i><span>مشاريعي</span>
+      </a>
+      <a href="#leadership" data-page="leadership" onclick="navigateTo('leadership', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-landmark w-5"></i><span>العمل العام</span>
+      </a>
+      <a href="#events" data-page="events" onclick="navigateTo('events', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-calendar-check w-5"></i><span>المؤتمرات</span>
+      </a>
+      <a href="#achievements" data-page="achievements" onclick="navigateTo('achievements', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-trophy w-5"></i><span>الإنجازات</span>
+      </a>
+      <a href="#media" data-page="media" onclick="navigateTo('media', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-photo-film w-5"></i><span>المكتبة الإعلامية</span>
+      </a>
+      <a href="#contact" data-page="contact" onclick="navigateTo('contact', event); toggleMobileDrawer();" class="mobile-nav-link">
+        <i class="fa-solid fa-envelope w-5"></i><span>تواصل معي</span>
+      </a>
+    </nav>
+
+    <div class="pt-6 border-t border-[var(--border)] space-y-3">
+      <button onclick="openCVModal(); toggleMobileDrawer();" class="w-full glass px-4 py-3 rounded-xl text-sm font-bold accent-text flex items-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-file-pdf"></i> السيرة الذاتية PDF
+      </button>
+      <button onclick="openDigitalCardModal(); toggleMobileDrawer();" class="w-full glass px-4 py-3 rounded-xl text-sm font-bold accent-text flex items-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-qrcode"></i> البطاقة الرقمية
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main class="flex-1">
+
+  <!-- ========== HOME ========== -->
+  <section id="home" class="page-view hero-section min-h-screen pt-32 lg:pt-28 pb-20 flex flex-col justify-center overflow-hidden">
+    <div dir="ltr" class="hero-watermark">AMMAR MAHMOUD</div>
+
+    <div class="max-w-3xl mx-auto w-full px-4 sm:px-6 relative z-10 flex flex-col items-center text-center space-y-7">
+
+      <!-- Badge -->
+      <div class="chip inline-flex items-center gap-2.5 px-5 py-2 text-xs sm:text-sm font-bold reveal" style="animation-delay:.05s">
+        <span class="pulse-dot"></span>
+        <span id="hero-badge">قائد شبابي ورائد أعمال تقني</span>
+      </div>
+
+      <!-- Portrait -->
+      <div class="portrait-frame reveal" style="animation-delay:.15s">
+        <span class="portrait-ring"></span>
+        <img id="hero-portrait"
+             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+             onerror="this.src='https://placehold.co/600x800/1d1510/f59e0b?text=Ammar+Mahmoud'"
+             alt="عمار محمد محمود">
+      </div>
+
+      <!-- Social -->
+      <div class="flex items-center justify-center gap-3.5 reveal" style="animation-delay:.25s">
+        <a id="social-fb" href="https://facebook.com" target="_blank" title="Facebook" class="social-btn social-fb">
+          <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a id="social-wa" href="https://wa.me/201000000000" target="_blank" title="WhatsApp" class="social-btn social-wa">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+        <a id="social-ig" href="https://instagram.com" target="_blank" title="Instagram" class="social-btn social-ig">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+
+      <!-- Name -->
+      <h1 id="hero-name" class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight reveal" style="animation-delay:.3s">
+        عمار محمد محمود
+      </h1>
+
+      <!-- Descriptions -->
+      <div id="hero-descriptions-list" class="flex flex-wrap items-center justify-center gap-2.5 max-w-2xl reveal" style="animation-delay:.35s"></div>
+
+      <!-- Tagline -->
+      <p id="hero-tagline" class="text-[var(--text-mid)] text-base sm:text-lg leading-relaxed max-w-2xl reveal" style="animation-delay:.4s">
+        أبني منصات رقمية ذكية ومبادرات مجتمعية مؤثرة تجمع بين التكنولوجيا الحديثة والعمل العام لخدمة الشباب والمجتمع.
+      </p>
+
+      <!-- CTA -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2 reveal" style="animation-delay:.45s">
+        <a href="#contact" onclick="navigateTo('contact', event)" class="glow-btn px-8 py-3.5 rounded-2xl text-sm font-bold flex items-center gap-2.5">
+          <span>تواصل معي</span>
+          <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-xs"></i>
+        </a>
+        <button onclick="openCVModal()" class="glass px-6 py-3.5 rounded-2xl text-sm font-bold accent-text hover:bg-white/10 transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>السيرة الذاتية PDF</span>
+        </button>
+      </div>
+
+      <!-- Quick Explore -->
+      <div class="w-full max-w-4xl pt-8 reveal" style="animation-delay:.5s">
+        <div class="card p-5 sm:p-7 space-y-4">
+          <div class="flex items-center justify-center gap-2 text-xs font-bold accent-text">
+            <i class="fa-solid fa-compass"></i>
+            <span>استكشف أقسام الملف التعريفي</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <button onclick="navigateTo('projects')" class="group glass rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:border-[var(--border-hi)] transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] accent-text flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-white transition">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <span class="text-xs font-bold text-[var(--text)]">مشاريعي</span>
+              <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px] accent-text animate-bounce"></i>
+            </button>
+            <button onclick="navigateTo('leadership')" class="group glass rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:border-[var(--border-hi)] transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] accent-text flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-white transition">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <span class="text-xs font-bold text-[var(--text)]">العمل العام</span>
+              <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px] accent-text animate-bounce"></i>
+            </button>
+            <button onclick="navigateTo('events')" class="group glass rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:border-[var(--border-hi)] transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] accent-text flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-white transition">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <span class="text-xs font-bold text-[var(--text)]">المؤتمرات</span>
+              <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px] accent-text animate-bounce"></i>
+            </button>
+            <button onclick="navigateTo('achievements')" class="group glass rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:border-[var(--border-hi)] transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] accent-text flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-white transition">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <span class="text-xs font-bold text-[var(--text)]">الإنجازات</span>
+              <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px] accent-text animate-bounce"></i>
+            </button>
+            <button onclick="navigateTo('media')" class="group glass rounded-2xl p-4 flex flex-col items-center gap-2.5 hover:border-[var(--border-hi)] transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-[var(--accent-soft)] accent-text flex items-center justify-center group-hover:bg-[var(--accent)] group-hover:text-white transition">
+                <i class="fa-solid fa-photo-film"></i>
+              </div>
+              <span class="text-xs font-bold text-[var(--text)]">الإعلام</span>
+              <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 text-[10px] accent-text animate-bounce"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="page-view hidden min-h-screen pt-32 pb-24 px-4 md:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="sec-eyebrow">02 — MY PROJECTS</span>
+        <h2 class="sec-title">المشروعات والمنصات الرقمية</h2>
+        <p class="sec-sub">حلول تقنية ومشروعات ريادية ومجتمعية صُممت لتصنع أثراً ملموساً.</p>
+      </div>
+      <div class="filter-bar" id="project-filters">
+        <button onclick="filterProjects('all')" class="filter-btn active" data-cat="all">الكل</button>
+        <button onclick="filterProjects('التطبيقات والمشروعات التقنية')" class="filter-btn" data-cat="التطبيقات والمشروعات التقنية">التطبيقات التقنية</button>
+        <button onclick="filterProjects('المواقع الإلكترونية')" class="filter-btn" data-cat="المواقع الإلكترونية">المواقع</button>
+        <button onclick="filterProjects('ريادة الأعمال والشركات الناشئة')" class="filter-btn" data-cat="ريادة الأعمال والشركات الناشئة">ريادة الأعمال</button>
+        <button onclick="filterProjects('المشروعات المجتمعية')" class="filter-btn" data-cat="المشروعات المجتمعية">المجتمعية</button>
+      </div>
+    </div>
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ========== LEADERSHIP ========== -->
+  <section id="leadership" class="page-view hidden min-h-screen pt-32 pb-24 px-4 md:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="sec-eyebrow">03 — PUBLIC WORK & LEADERSHIP</span>
+        <h2 class="sec-title">العمل العام والمناصب القيادية</h2>
+        <p class="sec-sub">مسيرة قيادية ومؤسسية تجمع بين التمثيل البرلماني الشبابي، إدارة المبادرات، والتدريب.</p>
+      </div>
+      <div class="filter-bar" id="leadership-filters">
+        <button onclick="filterLeadership('all')" class="filter-btn active" data-cat="all">الكل</button>
+        <button onclick="filterLeadership('المناصب القيادية')" class="filter-btn" data-cat="المناصب القيادية">المناصب القيادية</button>
+        <button onclick="filterLeadership('المبادرات المجتمعية')" class="filter-btn" data-cat="المبادرات المجتمعية">المبادرات</button>
+        <button onclick="filterLeadership('العضويات')" class="filter-btn" data-cat="العضويات">العضويات</button>
+        <button onclick="filterLeadership('التدريب والتأهيل')" class="filter-btn" data-cat="التدريب والتأهيل">التدريب</button>
+      </div>
+    </div>
+
+    <div id="leadership-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16"></div>
+
+    <div class="card p-6 md:p-10">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-11 h-11 rounded-xl bg-[var(--accent-soft)] accent-text flex items-center justify-center">
+          <i class="fa-solid fa-timeline"></i>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold text-[var(--text)]">رحلتي القيادية والمهنية</h3>
+          <p class="text-xs text-[var(--text-dim)] mt-0.5">تسلسل زمني يوثق المحطات الرئيسية</p>
+        </div>
+      </div>
+      <div id="journey-timeline" class="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ========== EVENTS ========== -->
+  <section id="events" class="page-view hidden min-h-screen pt-32 pb-24 px-4 md:px-10 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="sec-eyebrow">04 — EVENTS & VISITS</span>
+        <h2 class="sec-title">المؤتمرات والزيارات والفعاليات</h2>
+        <p class="sec-sub">أرشيف بصري تفاعلي يوثق اللقاءات الرسمية والمؤتمرات الشبابية.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input type="text" id="event-search-input" oninput="renderEvents()" placeholder="ابحث..."
+          class="glass px-4 py-2 rounded-full text-xs text-[var(--text)] placeholder-[var(--text-dim)] focus:outline-none focus:border-[var(--border-hi)] w-40">
+        <select id="event-year-filter" onchange="renderEvents()" class="glass px-3.5 py-2 rounded-full text-xs text-[var(--text-mid)] focus:outline-none cursor-pointer">
+          <option value="all">كل السنوات</option>
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+        </select>
+        <select id="event-type-filter" onchange="renderEvents()" class="glass px-3.5 py-2 rounded-full text-xs text-[var(--text-mid)] focus:outline-none cursor-pointer">
+          <option value="all">كل التصنيفات</option>
+          <option value="مؤتمر">مؤتمر</option>
+          <option value="زيارة رسمية">زيارة رسمية</option>
+          <option value="مشاركة شبابية">مشاركة شبابية</option>
+          <option value="ورشة عمل">ورشة عمل</option>
+          <option value="تكريم">تكريم</option>
+        </select>
+      </div>
+    </div>
+    <div id="events-feed" class="space-y-8"></div>
+  </section>
+
+  <!-- ========== ACHIEVEMENTS ========== -->
+  <section id="achievements" class="page-view hidden min-h-screen pt-32 pb-24 px-4 md:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="sec-eyebrow">05 — ACHIEVEMENTS & HONORS</span>
+        <h2 class="sec-title">الإنجازات والتكريمات والشهادات</h2>
+        <p class="sec-sub">سجل موثق للدروع التذكارية، الجوائز، الأبحاث العلمية، والشهادات المهنية.</p>
+      </div>
+      <div class="filter-bar" id="ach-filters">
+        <button onclick="filterAchievements('all')" class="filter-btn active" data-cat="all">الكل</button>
+        <button onclick="filterAchievements('الدروع والتكريمات')" class="filter-btn" data-cat="الدروع والتكريمات">الدروع</button>
+        <button onclick="filterAchievements('شهادات التقدير')" class="filter-btn" data-cat="شهادات التقدير">شهادات</button>
+        <button onclick="filterAchievements('الجوائز والمسابقات')" class="filter-btn" data-cat="الجوائز والمسابقات">الجوائز</button>
+        <button onclick="filterAchievements('الشهادات المهنية')" class="filter-btn" data-cat="الشهادات المهنية">مهنية</button>
+      </div>
+    </div>
+    <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ========== MEDIA ========== -->
+  <section id="media" class="page-view hidden min-h-screen pt-32 pb-24 px-4 md:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="sec-eyebrow">06 — MEDIA CENTER</span>
+        <h2 class="sec-title">المكتبة الإعلامية واللقاءات الصحفية</h2>
+        <p class="sec-sub">اللقاءات التلفزيونية، التغطيات الصحفية، الفيديوهات، والصور الرسمية.</p>
+      </div>
+      <div class="filter-bar" id="media-filters">
+        <button onclick="filterMedia('all')" class="filter-btn active" data-cat="all">الكل</button>
+        <button onclick="filterMedia('اللقاءات التلفزيونية')" class="filter-btn" data-cat="اللقاءات التلفزيونية">تلفزيونية</button>
+        <button onclick="filterMedia('التغطيات الصحفية')" class="filter-btn" data-cat="التغطيات الصحفية">صحفية</button>
+        <button onclick="filterMedia('الفيديوهات')" class="filter-btn" data-cat="الفيديوهات">فيديوهات</button>
+        <button onclick="filterMedia('الصور الرسمية')" class="filter-btn" data-cat="الصور الرسمية">صور</button>
+      </div>
+    </div>
+    <div id="media-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="page-view hidden min-h-screen pt-32 pb-24 px-4 md:px-10 max-w-5xl mx-auto">
+    <div class="card p-8 md:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="sec-eyebrow">CONNECT & COLLABORATE</span>
+            <h2 class="sec-title">تواصل وطلبات التعاون</h2>
+          </div>
+          <p class="text-[var(--text-mid)] text-sm leading-relaxed">
+            يسعدني استقبال دعوات المؤتمرات، طلبات الشراكة التقنية والريادية، المبادرات الشبابية، والاستفسارات الإعلامية.
+          </p>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 glass p-3 rounded-xl">
+              <div class="w-9 h-9 rounded-lg bg-[var(--accent-soft)] accent-text flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot text-xs"></i>
+              </div>
+              <span class="text-xs text-[var(--text-mid)]">جمهورية مصر العربية — الشرقية / القاهرة</span>
+            </div>
+            <div class="flex items-center gap-3 glass p-3 rounded-xl">
+              <div class="w-9 h-9 rounded-lg bg-[var(--accent-soft)] accent-text flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope text-xs"></i>
+              </div>
+              <span class="text-xs text-[var(--text-mid)]" id="contact-email-display">contact@ammarmahmoud.eg</span>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="submitContactForm(event)" class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-dim)] mb-1.5">الاسم الكامل / الجهة</label>
+              <input type="text" id="c-name" required placeholder="اسمك أو اسم المؤسسة"
+                class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-3 text-sm text-[var(--text)] placeholder-[var(--text-dim)] focus:border-[var(--border-hi)] focus:outline-none transition">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-dim)] mb-1.5">نوع الطلب</label>
+              <select id="c-type" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-3 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none transition cursor-pointer">
+                <option>دعوة مؤتمر / فعالية</option>
+                <option>شراكة مشروع تقني / ريادي</option>
+                <option>تعاون مبادرة مجتمعية</option>
+                <option>لقاء إعلامي / صحفي</option>
+                <option>استفسار عام</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--text-dim)] mb-1.5">البريد الإلكتروني أو الواتساب</label>
+            <input type="text" id="c-contact" required placeholder="010xxxxxxxx / email@domain.com"
+              class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-3 text-sm text-[var(--text)] placeholder-[var(--text-dim)] focus:border-[var(--border-hi)] focus:outline-none transition">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--text-dim)] mb-1.5">تفاصيل الرسالة</label>
+            <textarea id="c-message" rows="4" required placeholder="اكتب تفاصيل الدعوة أو المقترح..."
+              class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-3 text-sm text-[var(--text)] placeholder-[var(--text-dim)] focus:border-[var(--border-hi)] focus:outline-none transition resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full glow-btn py-3.5 rounded-xl text-sm font-bold cursor-pointer">
+            إرسال الطلب مباشرة <i class="fa-solid fa-paper-plane mr-1"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="no-print border-t border-[var(--border)] bg-[var(--bg-elev)] pt-12 pb-6 px-4 md:px-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+      <div class="md:col-span-2">
+        <div class="font-display text-xl font-bold" dir="ltr">
+          <span class="grad-text">AMMAR</span> <span class="accent-text font-light italic">MAHMOUD</span>
+        </div>
+        <p class="text-xs text-[var(--text-dim)] mt-3 leading-relaxed max-w-sm">
+          قائد شبابي ورائد أعمال تقني — أبني منصات رقمية ومبادرات مجتمعية لخدمة الشباب والمجتمع.
+        </p>
+        <div class="flex items-center gap-2 mt-4">
+          <span class="pulse-dot"></span>
+          <span class="text-xs font-semibold accent-text">متاح للتعاون والمشاركة في المؤتمرات</span>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold accent-text mb-3">روابط سريعة</h4>
+        <ul class="space-y-2 text-xs text-[var(--text-dim)]">
+          <li><a href="#projects" onclick="navigateTo('projects', event)" class="hover:accent-text transition">مشاريعي</a></li>
+          <li><a href="#leadership" onclick="navigateTo('leadership', event)" class="hover:accent-text transition">العمل العام</a></li>
+          <li><a href="#events" onclick="navigateTo('events', event)" class="hover:accent-text transition">المؤتمرات</a></li>
+          <li><a href="#media" onclick="navigateTo('media', event)" class="hover:accent-text transition">المكتبة الإعلامية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-xs font-bold accent-text mb-3">أدوات</h4>
+        <ul class="space-y-2 text-xs text-[var(--text-dim)]">
+          <li><button onclick="openCVModal()" class="hover:accent-text transition cursor-pointer">السيرة الذاتية PDF</button></li>
+          <li><button onclick="openDigitalCardModal()" class="hover:accent-text transition cursor-pointer">البطاقة الرقمية QR</button></li>
+          <li><button onclick="openAdminAuthModal()" class="hover:accent-text transition cursor-pointer">لوحة الإدارة</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-[var(--border)] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-[var(--text-dim)]">© <span id="current-year">2026</span> عمار محمد محمود. جميع الحقوق محفوظة.</p>
+      <div class="flex items-center gap-4">
+        <button onclick="openAdminAuthModal()" class="chip px-4 py-2 text-xs font-bold flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>إدارة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- Project Detail -->
+<div id="project-detail-modal" class="modal-backdrop hidden">
+  <div class="card max-w-4xl w-full my-6">
+    <div class="relative h-64 md:h-80">
+      <img id="pd-cover" src="" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-black/30 to-transparent"></div>
+      <button onclick="closeModal('project-detail-modal')" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-black/60 text-white hover:bg-[var(--accent)] flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="absolute bottom-5 right-6 left-6">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="pd-category" class="chip px-3 py-1 text-xs font-bold"></span>
+          <span id="pd-status" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"></span>
+        </div>
+        <h2 id="pd-title" class="font-display text-2xl md:text-3xl font-bold text-white"></h2>
+      </div>
+    </div>
+    <div class="p-6 md:p-8 space-y-6 text-sm text-[var(--text-mid)]">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass p-5 rounded-2xl">
+          <h4 class="accent-text font-bold mb-2 text-sm"><i class="fa-solid fa-lightbulb ml-2"></i>فكرة المشروع</h4>
+          <p id="pd-problem" class="leading-relaxed text-xs"></p>
+        </div>
+        <div class="glass p-5 rounded-2xl">
+          <h4 class="accent-text font-bold mb-2 text-sm"><i class="fa-solid fa-bullseye ml-2"></i>الأهداف والحلول</h4>
+          <p id="pd-solution" class="leading-relaxed text-xs"></p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass p-4 rounded-2xl">
+          <div class="text-xs text-[var(--text-dim)]">دوري</div>
+          <div id="pd-role" class="font-bold text-[var(--text)] mt-1 text-sm"></div>
+        </div>
+        <div class="glass p-4 rounded-2xl">
+          <div class="text-xs text-[var(--text-dim)]">التقنيات</div>
+          <div id="pd-tech" class="font-bold accent-text mt-1 text-sm"></div>
+        </div>
+        <div class="glass p-4 rounded-2xl">
+          <div class="text-xs text-[var(--text-dim)]">النتائج</div>
+          <div id="pd-metrics" class="font-bold text-emerald-400 mt-1 text-sm"></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-[var(--text)] mb-2 text-sm">المميزات الرئيسية</h4>
+        <p id="pd-features" class="glass p-4 rounded-2xl leading-relaxed text-xs"></p>
+      </div>
+      <div id="pd-gallery-wrapper" class="hidden">
+        <h4 class="font-bold text-[var(--text)] mb-3 text-sm">معرض صور المشروع</h4>
+        <div id="pd-gallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+      <div class="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+        <a id="pd-link" href="#" target="_blank" class="glow-btn px-6 py-3 rounded-xl inline-flex items-center gap-2 text-sm font-bold">
+          <span>زيارة المشروع</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+        <button onclick="closeModal('project-detail-modal')" class="px-5 py-2.5 rounded-xl glass hover:bg-white/10 text-[var(--text)] font-semibold text-sm cursor-pointer">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox-modal" class="modal-backdrop hidden" style="z-index:80;">
+  <div class="w-full h-full flex flex-col justify-between">
+    <div class="flex items-center justify-between max-w-6xl mx-auto w-full">
+      <div class="text-white font-bold text-sm" id="lb-caption">معرض الصور</div>
+      <button onclick="closeModal('lightbox-modal')" class="w-10 h-10 rounded-full bg-white/10 hover:bg-[var(--accent)] text-white flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="relative flex-1 flex items-center justify-center my-4">
+      <button onclick="navLightbox(-1)" class="absolute right-2 md:right-8 w-12 h-12 rounded-full bg-white/10 hover:bg-[var(--accent)] text-white flex items-center justify-center cursor-pointer z-10">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <img id="lb-image" src="" class="max-h-[75vh] max-w-[85vw] object-contain rounded-2xl shadow-2xl">
+      <button onclick="navLightbox(1)" class="absolute left-2 md:left-8 w-12 h-12 rounded-full bg-white/10 hover:bg-[var(--accent)] text-white flex items-center justify-center cursor-pointer z-10">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+    </div>
+    <div class="text-center text-xs text-stone-400" id="lb-counter">1 / 1</div>
+  </div>
+</div>
+
+<!-- CV Modal -->
+<div id="cv-modal" class="modal-backdrop hidden" style="z-index:75;">
+  <div class="max-w-4xl w-full my-6 bg-white text-stone-900 rounded-3xl overflow-hidden shadow-2xl">
+    <div class="bg-stone-900 text-white px-6 py-4 flex items-center justify-between no-print">
+      <span class="font-bold text-sm"><i class="fa-solid fa-file-pdf text-amber-400 ml-2"></i>السيرة الذاتية التفاعلية</span>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+          <i class="fa-solid fa-print ml-1"></i> طباعة / PDF
+        </button>
+        <button onclick="closeModal('cv-modal')" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">إغلاق</button>
+      </div>
+    </div>
+    <div id="cv-print-area" class="p-8 md:p-12 space-y-6"></div>
+  </div>
+</div>
+
+<!-- Digital Card -->
+<div id="digital-card-modal" class="modal-backdrop hidden items-center" style="z-index:75;">
+  <div class="card max-w-sm w-full p-7 text-center space-y-5 relative">
+    <button onclick="closeModal('digital-card-modal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-[var(--accent)] text-white flex items-center justify-center text-xs cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="w-20 h-20 rounded-full mx-auto overflow-hidden border-2 border-[var(--accent)]">
+      <img id="qr-avatar" src="" class="w-full h-full object-cover">
+    </div>
+    <div>
+      <h3 id="qr-name" class="font-display text-xl font-bold text-[var(--text)]">عمار محمد محمود</h3>
+      <p id="qr-role" class="text-xs accent-text font-semibold mt-1"></p>
+    </div>
+    <div class="bg-white p-4 rounded-2xl inline-block mx-auto">
+      <div id="qrcode-container"></div>
+    </div>
+    <p id="qr-url-preview" dir="ltr" class="text-[11px] accent-text font-mono truncate px-2"></p>
+    <p class="text-[11px] text-[var(--text-dim)]">امسح الرمز لفتح الملف التعريفي</p>
+    <button onclick="copyProfileLink()" class="w-full glow-btn py-3 rounded-xl text-xs font-bold cursor-pointer">
+      <i class="fa-solid fa-link ml-1"></i> نسخ الرابط
+    </button>
+  </div>
+</div>
+
+<!-- Admin Auth -->
+<div id="admin-auth-modal" class="modal-backdrop hidden items-center" style="z-index:85;">
+  <div class="card max-w-md w-full p-8 space-y-6">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[var(--accent-soft)] accent-text flex items-center justify-center text-lg">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold text-[var(--text)]">بوابة الإدارة</h3>
+          <p class="text-xs text-[var(--text-dim)]">أدخل كلمة المرور</p>
+        </div>
+      </div>
+      <button onclick="closeModal('admin-auth-modal')" class="w-8 h-8 rounded-full bg-white/10 text-[var(--text-mid)] hover:text-white flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+    <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+      <div>
+        <label class="block text-xs text-[var(--text-dim)] mb-1.5 font-semibold">كلمة المرور</label>
+        <input type="password" id="admin-pass-input" required placeholder="••••••••"
+          class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-3 text-[var(--text)] text-sm focus:border-[var(--border-hi)] focus:outline-none">
+        <p class="text-[11px] text-[var(--text-dim)] mt-1.5">   <code class="accent-text font-bold"></code></p>
+      </div>
+      <button type="submit" class="w-full glow-btn py-3.5 rounded-xl text-sm font-bold cursor-pointer">
+        دخول لوحة التحكم <i class="fa-solid fa-arrow-left mr-1"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Dashboard -->
+<div id="admin-dashboard-view" class="fixed inset-0 z-[90] hidden bg-[var(--bg)] text-[var(--text)] overflow-y-auto">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="admin-sidebar lg:w-72 p-5 flex flex-col justify-between shrink-0">
+      <div>
+        <div class="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border)]">
+          <div>
+            <div class="font-display text-base font-bold text-[var(--text)]">لوحة <span class="accent-text">عمار</span></div>
+            <span class="text-[11px] text-emerald-400 font-semibold"><i class="fa-solid fa-database ml-1"></i>حفظ دائم</span>
+          </div>
+          <button onclick="exitAdminDashboard()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-red-600/80 text-xs font-bold text-white transition cursor-pointer">
+            خروج
+          </button>
+        </div>
+        <nav class="space-y-1" id="admin-nav-tabs">
+          <button onclick="switchAdminTab('overview')" data-tab="overview" class="admin-tab-btn active"><i class="fa-solid fa-chart-pie w-4"></i> نظرة عامة</button>
+          <button onclick="switchAdminTab('profile')" data-tab="profile" class="admin-tab-btn"><i class="fa-solid fa-user-tie w-4"></i> الملف الشخصي</button>
+          <button onclick="switchAdminTab('projects')" data-tab="projects" class="admin-tab-btn"><i class="fa-solid fa-rocket w-4"></i> المشروعات</button>
+          <button onclick="switchAdminTab('leadership')" data-tab="leadership" class="admin-tab-btn"><i class="fa-solid fa-landmark w-4"></i> المناصب</button>
+          <button onclick="switchAdminTab('events')" data-tab="events" class="admin-tab-btn"><i class="fa-solid fa-calendar-check w-4"></i> المؤتمرات</button>
+          <button onclick="switchAdminTab('achievements')" data-tab="achievements" class="admin-tab-btn"><i class="fa-solid fa-trophy w-4"></i> الإنجازات</button>
+          <button onclick="switchAdminTab('media')" data-tab="media" class="admin-tab-btn"><i class="fa-solid fa-photo-film w-4"></i> الإعلام</button>
+          <button onclick="switchAdminTab('inbox')" data-tab="inbox" class="admin-tab-btn justify-between">
+            <span><i class="fa-solid fa-inbox w-4 ml-2"></i> الرسائل</span>
+            <span id="admin-inbox-badge" class="bg-[var(--accent)] text-white px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+          </button>
+          <button onclick="switchAdminTab('trash')" data-tab="trash" class="admin-tab-btn justify-between">
+            <span><i class="fa-solid fa-trash-can w-4 ml-2"></i> المحذوفات</span>
+            <span id="admin-trash-badge" class="bg-white/10 text-[var(--text-dim)] px-2 py-0.5 rounded-full text-[10px]">0</span>
+          </button>
+          <button onclick="switchAdminTab('settings')" data-tab="settings" class="admin-tab-btn"><i class="fa-solid fa-palette w-4"></i> المظهر والأمان</button>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-[var(--border)] mt-6 text-[11px] text-[var(--text-dim)]">
+        <div>الصلاحية: <span class="accent-text font-bold">Super Admin</span></div>
+        <div class="mt-1">جميع التعديلات تُحفظ محلياً.</div>
+      </div>
+    </aside>
+    <main class="flex-1 p-5 md:p-10 max-w-6xl mx-auto w-full" id="admin-workspace"></main>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ============================================================
+   STATE + PERSISTENCE
+   ============================================================ */
+const DB_NAME='AmmarExecutivePortfolioDB', DB_VERSION=1, STORE_NAME='portfolioState';
+let dbInstance=null;
+
+const DEFAULT_STATE = {
+  password: localStorage.getItem('ammar_admin_pass') || 'ammar2026',
+  theme: 'amber',
+  profile: {
+    nameAr:'عمار محمد محمود', nameEn:'Ammar Mohamed Mahmoud',
+    badgeAr:'قائد شبابي ورائد أعمال تقني', badgeEn:'Youth Leader & Tech Entrepreneur',
+    taglineAr:'أبني منصات رقمية ذكية ومبادرات مجتمعية مؤثرة تجمع بين التكنولوجيا الحديثة والعمل العام لخدمة الشباب والمجتمع.',
+    taglineEn:'Building smart digital platforms and impactful community initiatives bridging modern technology and public leadership.',
+    descriptions:['عضو برلمان شباب مصر','المنسق العام لمبادرة جيل قادر بالشرقية','مؤسس منصات رقمية ورائد أعمال','مدرب معتمد في القيادة وريادة الأعمال'],
+    portrait:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85',
+    facebook:'https://facebook.com', whatsapp:'https://wa.me/201000000000',
+    instagram:'https://instagram.com', email:'contact@ammarmahmoud.eg',
+    qrUrl: window.location.href
+  },
+  sectionsVisibility:{ projects:true, leadership:true, events:true, achievements:true, media:true },
+  projects:[
+    { id:'proj-khedma', title:'KHEDMA | خدمة', category:'ريادة الأعمال والشركات الناشئة', status:'يعمل',
+      role:'المؤسس والمدير التنفيذي', link:'https://example.com/khedma',
+      shortDesc:'منصة ذكية لإدارة الطلبات وتنسيق تنفيذ الخدمات بكفاءة وسرعة عالية.',
+      problem:'صعوبة تتبع طلبات الخدمات اليومية وتأخر التنفيذ وغياب معايير الجودة.',
+      solution:'بناء منصة رقمية متكاملة تدير دورة الطلب لحظياً مع نظام تقييم وجدولة ذكي.',
+      features:'تتبع لحظي للطلبات، لوحة تحكم لمقدمي الخدمات، إشعارات فورية، وتقارير أداء.',
+      tech:'JavaScript, Node.js, Cloud DB, REST APIs',
+      metrics:'+15,000 طلب مُنفذ بنجاح ونسبة رضا 98%',
+      cover:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+      gallery:['https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80'],
+      published:true, order:1 },
+    { id:'proj-gam3ety', title:'جامعتي | Gam3ety', category:'التطبيقات والمشروعات التقنية', status:'يعمل',
+      role:'المؤسس ومطور المنتج', link:'https://example.com/gam3ety',
+      shortDesc:'تطبيق متكامل لتوفير مستلزمات وخدمات الطلاب الجامعيين.',
+      problem:'تشتت الطلاب الجامعيين في الحصول على المستلزمات الدراسية والخدمات الأكاديمية.',
+      solution:'تطبيق موحد يجمع الخدمات الطلابية والمكتبات والملخصات مع توصيل سريع.',
+      features:'متجر مستلزمات، مكتبة رقمية، عروض طلابية حصرية، ودعم فني مستمر.',
+      tech:'Mobile Web App, HTML5, CSS3, JS, IndexedDB',
+      metrics:'يخدم آلاف الطلاب الجامعيين في عدة كليات',
+      cover:'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80',
+      gallery:['https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80'],
+      published:true, order:2 },
+    { id:'proj-nowab', title:'نواب محافظتي', category:'المشروعات المجتمعية', status:'يعمل',
+      role:'مؤسس المبادرة والمنصة', link:'https://example.com/nowab',
+      shortDesc:'منصة وتطبيق لتنظيم التواصل الفعّال بين المواطنين وأعضاء المجالس النيابية.',
+      problem:'وجود فجوة في قنوات التواصل المنظمة والموثقة بين المواطن وممثليه.',
+      solution:'بوابة إلكترونية تتيح إرسال الطلبات والمقترحات ومتابعة حالة الاستجابة بشفافية.',
+      features:'تصنيف الشكاوى حسب الدائرة، متابعة حالة الطلب، وأرشيف الإنجازات النيابية.',
+      tech:'Web Platform, Responsive UI, Secure Database',
+      metrics:'تعزيز المشاركة المجتمعية الرقمية بالمحافظة',
+      cover:'https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=900&q=80',
+      gallery:['https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=900&q=80'],
+      published:true, order:3 }
+  ],
+  leadership:[
+    { id:'lead-1', title:'عضو برلمان شباب مصر', organization:'وزارة الشباب والرياضة — جمهورية مصر العربية',
+      category:'المناصب القيادية', period:'2023 — حتى الآن',
+      responsibilities:'تمثيل الشباب، المشاركة في اللجان النوعية، صياغة التوصيات والمبادرات التشريعية والمجتمعية.',
+      achievements:'تقديم مقترحات التحول الرقمي وتمكين رواد الأعمال الشباب.',
+      logo:'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=400&q=80',
+      published:true, order:1 },
+    { id:'lead-2', title:'المنسق العام لمبادرة جيل قادر بمحافظة الشرقية', organization:'مبادرة جيل قادر للتنمية والتأهيل',
+      category:'المبادرات المجتمعية', period:'2022 — حتى الآن',
+      responsibilities:'قيادة فرق العمل التطوعية بالمحافظة وتنظيم البرامج التدريبية والملتقيات الشبابية.',
+      achievements:'تدريب وتأهيل مئات الشباب وتنفيذ عشرات الفعاليات الميدانية.',
+      logo:'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=400&q=80',
+      published:true, order:2 }
+  ],
+  events:[
+    { id:'evt-1', title:'المشاركة في ملتقى الشباب وريادة الأعمال والتحول الرقمي',
+      type:'مؤتمر', organizer:'وزارة الشباب والرياضة', location:'القاهرة — مركز التعليم المدني',
+      date:'2025-11-15', year:'2025', link:'',
+      content:'مشاركة فعالة في جلسات نقاش مستقبل التحول الرقمي ودور الشركات الناشئة في دعم الاقتصاد الوطني.',
+      images:['https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=1000&q=80'],
+      published:true, order:1 }
+  ],
+  achievements:[
+    { id:'ach-1', title:'درع التميز في القيادة الشبابية والمبادرات المجتمعية',
+      category:'الدروع والتكريمات', issuer:'مديرية الشباب والرياضة بالشرقية', date:'2025-08-20',
+      description:'تكريم تقديري لجهود قيادة المبادرات الشبابية وتنفيذ مشروعات التحول الرقمي المجتمعي.',
+      image:'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=800&q=80',
+      published:true, order:1 }
+  ],
+  media:[
+    { id:'med-1', title:'لقاء تلفزيوني حول دور الشباب في ريادة الأعمال التكنولوجية',
+      category:'اللقاءات التلفزيونية', outlet:'القناة الأولى المصرية', date:'2025-10-10',
+      externalLink:'https://youtube.com',
+      description:'حوار خاص حول تجربة تأسيس المنصات الرقمية الخدمية وكيفية دعم الشباب المبتكر.',
+      thumbnail:'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=900&q=80',
+      published:true, order:1 }
+  ],
+  inbox:[], trash:[],
+  activityLog:[{ text:'تهيئة النظام بنجاح', time:new Date().toLocaleString('ar-EG') }]
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+let currentLang='ar', currentPage='home', pageHistory=['home'];
+let currentProjectFilter='all', currentLeadershipFilter='all', currentAchFilter='all', currentMediaFilter='all';
+let currentAdminTab='overview', lightboxImages=[], lightboxIndex=0;
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+function initDatabase(){
+  return new Promise(resolve=>{
+    if(!window.indexedDB){
+      try{
+        const saved=localStorage.getItem('ammar_portfolio_state');
+        if(saved) appState={...DEFAULT_STATE,...JSON.parse(saved)};
+      }catch(e){}
+      return resolve();
+    }
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=e=>{
+      const db=e.target.result;
+      if(!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+    };
+    req.onsuccess=e=>{
+      dbInstance=e.target.result;
+      const tx=dbInstance.transaction(STORE_NAME,'readonly');
+      const getReq=tx.objectStore(STORE_NAME).get('mainState');
+      getReq.onsuccess=()=>{
+        if(getReq.result){
+          appState={
+            ...DEFAULT_STATE, ...getReq.result,
+            profile:{...DEFAULT_STATE.profile,...(getReq.result.profile||{})},
+            sectionsVisibility:{...DEFAULT_STATE.sectionsVisibility,...(getReq.result.sectionsVisibility||{})}
+          };
+        } else saveStateToDB();
+        resolve();
+      };
+      getReq.onerror=()=>resolve();
+    };
+    req.onerror=()=>resolve();
+  });
+}
+
+function saveStateToDB(logMessage=null){
+  if(logMessage){
+    if(!Array.isArray(appState.activityLog)) appState.activityLog=[];
+    appState.activityLog.unshift({ text:logMessage, time:new Date().toLocaleString('ar-EG') });
+    if(appState.activityLog.length>50) appState.activityLog.length=50;
+  }
+  try{
+    localStorage.setItem('ammar_admin_pass',appState.password);
+    localStorage.setItem('ammar_portfolio_state',JSON.stringify(appState));
+  }catch(e){}
+  if(dbInstance){
+    try{
+      const tx=dbInstance.transaction(STORE_NAME,'readwrite');
+      tx.objectStore(STORE_NAME).put(appState,'mainState');
+    }catch(e){}
+  }
+  renderAll();
+}
+
+function normalizeImageUrl(url){
+  if(!url) return '';
+  const t=url.trim();
+  const m=t.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+  if(m&&m[1]) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=1200`;
+  return t;
+}
+
+function readFilesAsDataURLs(fileList){
+  return Promise.all(Array.from(fileList).map(f=>new Promise((res,rej)=>{
+    const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(f);
+  })));
+}
+
+/* ============================================================
+   THEME + RENDER
+   ============================================================ */
+function applyTheme(themeId){
+  const map={ amber:'dark', light:'light', royal:'royal', emerald:'emerald', purple:'purple' };
+  const actual=map[themeId]||'dark';
+  document.documentElement.setAttribute('data-theme', actual);
+  if(themeId==='amber') document.documentElement.classList.add('dark');
+  else document.documentElement.classList.remove('dark');
+}
+
+function renderAll(){
+  applyTheme(appState.theme);
+  applySectionVisibility();
+  renderProfile();
+  renderProjects();
+  renderLeadership();
+  renderEvents();
+  renderAchievements();
+  renderMedia();
+}
+
+function applySectionVisibility(){
+  const vis=appState.sectionsVisibility||{};
+  ['projects','leadership','events','achievements','media'].forEach(sec=>{
+    const ok=vis[sec]!==false;
+    document.querySelectorAll(`[data-page="${sec}"]`).forEach(el=>{
+      el.style.display=ok?'':'none';
+    });
+  });
+}
+
+function renderProfile(){
+  const p=appState.profile;
+  const isAr=currentLang==='ar';
+  document.getElementById('hero-name').textContent=isAr?p.nameAr:p.nameEn;
+  document.getElementById('hero-badge').textContent=isAr?p.badgeAr:p.badgeEn;
+  document.getElementById('hero-tagline').textContent=isAr?p.taglineAr:p.taglineEn;
+  document.getElementById('hero-portrait').src=normalizeImageUrl(p.portrait);
+  document.getElementById('social-fb').href=p.facebook||'#';
+  document.getElementById('social-wa').href=p.whatsapp||'#';
+  document.getElementById('social-ig').href=p.instagram||'#';
+  const em=document.getElementById('contact-email-display');
+  if(em) em.textContent=p.email||'contact@ammarmahmoud.eg';
+
+  const c=document.getElementById('hero-descriptions-list');
+  if(c){
+    const ds=Array.isArray(p.descriptions)?p.descriptions:[];
+    c.innerHTML=ds.map(d=>`
+      <span class="chip px-4 py-1.5 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+        <i class="fa-solid fa-circle-check text-[10px]"></i>${d}
+      </span>
+    `).join('');
+  }
+}
+
+function renderProjects(){
+  const grid=document.getElementById('projects-grid');
+  if(!grid) return;
+  const list=appState.projects
+    .filter(p=>p.published)
+    .filter(p=>currentProjectFilter==='all'||p.category===currentProjectFilter)
+    .sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!list.length){
+    grid.innerHTML=`<div class="col-span-full card p-10 text-center text-[var(--text-dim)] text-sm">لا توجد مشروعات في هذا التصنيف.</div>`;
+    return;
+  }
+  grid.innerHTML=list.map((p,i)=>{
+    const statusClass=p.status==='يعمل'
+      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+      : p.status==='قيد التطوير'
+        ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+        : 'bg-red-500/20 text-red-300 border-red-500/30';
+    return `
+      <article class="card reveal" style="animation-delay:${i*0.06}s">
+        <div class="relative h-52 overflow-hidden">
+          <img src="${normalizeImageUrl(p.cover)}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-transparent"></div>
+          <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-black/75 backdrop-blur text-[var(--accent-2)] border border-[var(--border-hi)]">${p.category}</span>
+          <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold border ${statusClass}">${p.status}</span>
+        </div>
+        <div class="p-6 space-y-3">
+          <h3 class="font-display text-xl font-bold text-[var(--text)]">${p.title}</h3>
+          <p class="text-xs accent-text font-bold"><i class="fa-solid fa-user-tie ml-1"></i>${p.role}</p>
+          <p class="text-[var(--text-mid)] text-xs leading-relaxed line-clamp-3">${p.shortDesc}</p>
+          <div class="flex items-center gap-2 pt-2">
+            <button onclick="openProjectDetail('${p.id}')" class="flex-1 glow-btn py-2.5 px-4 rounded-xl text-xs font-bold cursor-pointer">تفاصيل المشروع</button>
+            ${p.link?`<a href="${p.link}" target="_blank" title="زيارة" class="w-10 h-10 rounded-xl glass flex items-center justify-center text-[var(--text-mid)] hover:accent-text transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i></a>`:''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function filterProjects(cat){
+  currentProjectFilter=cat;
+  document.querySelectorAll('.proj-filter-btn, #project-filters .filter-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.cat===cat);
+  });
+  renderProjects();
+}
+
+function openProjectDetail(id){
+  const p=appState.projects.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('pd-cover').src=normalizeImageUrl(p.cover);
+  document.getElementById('pd-category').textContent=p.category;
+  document.getElementById('pd-status').textContent=p.status;
+  document.getElementById('pd-title').textContent=p.title;
+  document.getElementById('pd-problem').textContent=p.problem||'غير محدد';
+  document.getElementById('pd-solution').textContent=p.solution||'غير محدد';
+  document.getElementById('pd-role').textContent=p.role;
+  document.getElementById('pd-tech').textContent=p.tech||'تقنيات حديثة';
+  document.getElementById('pd-metrics').textContent=p.metrics||'قيد التوسع';
+  document.getElementById('pd-features').textContent=p.features||p.shortDesc;
+
+  const linkEl=document.getElementById('pd-link');
+  if(p.link){ linkEl.href=p.link; linkEl.classList.remove('hidden'); }
+  else linkEl.classList.add('hidden');
+
+  const gw=document.getElementById('pd-gallery-wrapper'), gc=document.getElementById('pd-gallery');
+  if(p.gallery&&p.gallery.length){
+    gw.classList.remove('hidden');
+    const imgsJson=JSON.stringify(p.gallery).replace(/"/g,'&quot;');
+    const safeTitle=p.title.replace(/'/g,'');
+    gc.innerHTML=p.gallery.map((img,i)=>`
+      <img src="${normalizeImageUrl(img)}" onclick="openLightbox(${imgsJson},${i},'${safeTitle}')" class="h-28 w-full object-cover rounded-xl cursor-pointer hover:opacity-85 transition border border-[var(--border)]">
+    `).join('');
+  } else gw.classList.add('hidden');
+
+  document.getElementById('project-detail-modal').classList.remove('hidden');
+}
+
+function renderLeadership(){
+  const grid=document.getElementById('leadership-grid');
+  const tl=document.getElementById('journey-timeline');
+  if(!grid) return;
+  const published=appState.leadership.filter(l=>l.published).sort((a,b)=>(a.order||0)-(b.order||0));
+  const filtered=published.filter(l=>currentLeadershipFilter==='all'||l.category===currentLeadershipFilter);
+  grid.innerHTML=filtered.map(l=>`
+    <div class="card p-6 space-y-4">
+      <div class="flex items-start gap-4">
+        <img src="${normalizeImageUrl(l.logo)}" alt="${l.organization}" class="w-16 h-16 rounded-2xl object-cover border border-[var(--border-hi)] shrink-0">
+        <div class="flex-1 min-w-0">
+          <span class="chip inline-block px-3 py-0.5 text-[11px] font-bold mb-1.5">${l.category}</span>
+          <h3 class="font-display text-lg font-bold text-[var(--text)]">${l.title}</h3>
+          <div class="text-xs text-[var(--text-mid)] font-semibold mt-0.5">${l.organization}</div>
+          <div class="text-[11px] accent-text mt-1"><i class="fa-regular fa-calendar ml-1"></i>${l.period}</div>
+        </div>
+      </div>
+      <p class="text-xs text-[var(--text-mid)] leading-relaxed glass p-3.5 rounded-2xl">${l.responsibilities}</p>
+      ${l.achievements?`<div class="text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-star ml-1"></i>${l.achievements}</div>`:''}
+    </div>
+  `).join('');
+
+  if(tl){
+    tl.innerHTML=published.map(l=>`
+      <div class="timeline-item">
+        <div class="text-xs accent-text font-bold">${l.period}</div>
+        <h4 class="font-display text-base font-bold text-[var(--text)] mt-1">${l.title}</h4>
+        <div class="text-xs text-[var(--text-dim)] font-semibold">${l.organization}</div>
+        <p class="text-xs text-[var(--text-mid)] mt-2 leading-relaxed">${l.responsibilities}</p>
+      </div>
+    `).join('');
+  }
+}
+
+function filterLeadership(cat){
+  currentLeadershipFilter=cat;
+  document.querySelectorAll('#leadership-filters .filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  renderLeadership();
+}
+
+function renderEvents(){
+  const feed=document.getElementById('events-feed');
+  if(!feed) return;
+  const search=(document.getElementById('event-search-input')?.value||'').trim().toLowerCase();
+  const year=document.getElementById('event-year-filter')?.value||'all';
+  const type=document.getElementById('event-type-filter')?.value||'all';
+  const filtered=appState.events
+    .filter(e=>e.published)
+    .filter(e=>year==='all'||e.year===year)
+    .filter(e=>type==='all'||e.type===type)
+    .filter(e=>!search||e.title.toLowerCase().includes(search)||(e.organizer||'').toLowerCase().includes(search)||(e.content||'').toLowerCase().includes(search))
+    .sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!filtered.length){
+    feed.innerHTML=`<div class="card p-10 text-center text-[var(--text-dim)] text-sm">لا توجد فعاليات مطابقة.</div>`;
+    return;
+  }
+  feed.innerHTML=filtered.map(ev=>{
+    const imgs=ev.images||[];
+    const imgsJson=JSON.stringify(imgs).replace(/"/g,'&quot;');
+    const safeTitle=ev.title.replace(/'/g,'');
+    let gal='';
+    if(imgs.length===1){
+      gal=`<img src="${normalizeImageUrl(imgs[0])}" onclick="openLightbox(${imgsJson},0,'${safeTitle}')" class="w-full max-h-[420px] object-cover rounded-2xl cursor-pointer hover:opacity-95 transition">`;
+    } else if(imgs.length>1){
+      gal=`<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${imgs.map((img,i)=>`
+        <div class="relative h-48 rounded-2xl overflow-hidden cursor-pointer group" onclick="openLightbox(${imgsJson},${i},'${safeTitle}')">
+          <img src="${normalizeImageUrl(img)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        </div>`).join('')}</div>`;
+    }
+    return `
+      <article class="card p-6 md:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+          <div class="flex items-center gap-3">
+            <img src="${normalizeImageUrl(appState.profile.portrait)}" class="w-11 h-11 rounded-full object-cover border-2 border-[var(--accent)]">
+            <div>
+              <div class="font-bold text-[var(--text)] text-sm">${appState.profile.nameAr}</div>
+              <div class="text-[11px] text-[var(--text-dim)] flex flex-wrap items-center gap-2 mt-0.5">
+                <span><i class="fa-solid fa-building-columns accent-text ml-1"></i>${ev.organizer}</span>
+                <span>•</span>
+                <span><i class="fa-solid fa-location-dot accent-text ml-1"></i>${ev.location}</span>
+                <span>•</span>
+                <span><i class="fa-regular fa-calendar accent-text ml-1"></i>${ev.date}</span>
+              </div>
+            </div>
+          </div>
+          <span class="chip px-3.5 py-1 text-xs font-bold">${ev.type}</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-[var(--text)]">${ev.title}</h3>
+        <p class="text-[var(--text-mid)] text-sm leading-relaxed">${ev.content}</p>
+        ${gal}
+        ${ev.link?`<div><a href="${ev.link}" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold accent-text hover:underline"><i class="fa-solid fa-link"></i> رابط التغطية</a></div>`:''}
+      </article>
+    `;
+  }).join('');
+}
+
+function renderAchievements(){
+  const grid=document.getElementById('achievements-grid');
+  if(!grid) return;
+  const list=appState.achievements
+    .filter(a=>a.published)
+    .filter(a=>currentAchFilter==='all'||a.category===currentAchFilter)
+    .sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!list.length){
+    grid.innerHTML=`<div class="col-span-full card p-10 text-center text-[var(--text-dim)] text-sm">لا توجد إنجازات في هذا التصنيف.</div>`;
+    return;
+  }
+  grid.innerHTML=list.map((a,i)=>`
+    <div class="card reveal" style="animation-delay:${i*0.06}s">
+      <div class="relative h-48 overflow-hidden bg-black cursor-pointer" onclick="openLightbox(['${normalizeImageUrl(a.image)}'],0,'${a.title.replace(/'/g,'')}')">
+        <img src="${normalizeImageUrl(a.image)}" alt="${a.title}" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+        <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-black/75 text-[var(--accent-2)] border border-[var(--border-hi)]">${a.category}</span>
+      </div>
+      <div class="p-6 space-y-2.5">
+        <div class="text-[11px] accent-text font-bold"><i class="fa-solid fa-award ml-1"></i>${a.issuer} • ${a.date}</div>
+        <h3 class="font-display text-lg font-bold text-[var(--text)]">${a.title}</h3>
+        <p class="text-xs text-[var(--text-mid)] leading-relaxed">${a.description}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterAchievements(cat){
+  currentAchFilter=cat;
+  document.querySelectorAll('#ach-filters .filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  renderAchievements();
+}
+
+function renderMedia(){
+  const grid=document.getElementById('media-grid');
+  if(!grid) return;
+  const list=appState.media
+    .filter(m=>m.published)
+    .filter(m=>currentMediaFilter==='all'||m.category===currentMediaFilter)
+    .sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!list.length){
+    grid.innerHTML=`<div class="col-span-full card p-10 text-center text-[var(--text-dim)] text-sm">لا توجد مواد إعلامية في هذا التصنيف.</div>`;
+    return;
+  }
+  grid.innerHTML=list.map((m,i)=>`
+    <div class="card reveal" style="animation-delay:${i*0.06}s">
+      <div class="relative h-48 overflow-hidden">
+        <img src="${normalizeImageUrl(m.thumbnail)}" alt="${m.title}" class="w-full h-full object-cover">
+        <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] font-bold bg-black/75 text-[var(--accent-2)] border border-[var(--border-hi)]">${m.category}</span>
+      </div>
+      <div class="p-6 space-y-2">
+        <div class="text-[11px] text-[var(--text-dim)] font-bold">${m.outlet} • ${m.date}</div>
+        <h3 class="font-display text-base font-bold text-[var(--text)]">${m.title}</h3>
+        <p class="text-xs text-[var(--text-mid)] leading-relaxed line-clamp-3">${m.description}</p>
+        ${m.externalLink?`<a href="${m.externalLink}" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold accent-text hover:underline pt-2"><span>مشاهدة</span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMedia(cat){
+  currentMediaFilter=cat;
+  document.querySelectorAll('#media-filters .filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  renderMedia();
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function navigateTo(pageId, e=null, pushHistory=true){
+  if(e) e.preventDefault();
+  const target=document.getElementById(pageId);
+  if(!target) return;
+  document.querySelectorAll('.page-view').forEach(sec=>sec.classList.add('hidden'));
+  target.classList.remove('hidden');
+  if(pushHistory && currentPage!==pageId) pageHistory.push(pageId);
+  currentPage=pageId;
+
+  const backBtn=document.getElementById('header-back-btn');
+  if(backBtn){
+    if(pageId==='home'){ backBtn.classList.add('hidden'); backBtn.classList.remove('inline-flex'); }
+    else { backBtn.classList.remove('hidden'); backBtn.classList.add('inline-flex'); }
+  }
+
+  document.querySelectorAll('.nav-link').forEach(link=>{
+    if(link.id==='nav-contact-btn') return;
+    link.classList.toggle('active', link.dataset.page===pageId);
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach(link=>{
+    link.classList.toggle('active', link.dataset.page===pageId);
+  });
+
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function goBackPage(){
+  if(pageHistory.length>1){
+    pageHistory.pop();
+    const prev=pageHistory[pageHistory.length-1]||'home';
+    navigateTo(prev,null,false);
+  } else navigateTo('home',null,false);
+}
+
+function toggleMobileDrawer(){
+  document.getElementById('mobile-drawer').classList.toggle('open');
+}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+function openLightbox(images, startIndex=0, caption='معرض الصور'){
+  lightboxImages=images; lightboxIndex=startIndex;
+  document.getElementById('lb-caption').textContent=caption;
+  updateLightboxUI();
+  document.getElementById('lightbox-modal').classList.remove('hidden');
+}
+function navLightbox(dir){
+  if(!lightboxImages.length) return;
+  lightboxIndex=(lightboxIndex+dir+lightboxImages.length)%lightboxImages.length;
+  updateLightboxUI();
+}
+function updateLightboxUI(){
+  document.getElementById('lb-image').src=normalizeImageUrl(lightboxImages[lightboxIndex]);
+  document.getElementById('lb-counter').textContent=`${lightboxIndex+1} / ${lightboxImages.length}`;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function closeModal(id){
+  const el=document.getElementById(id);
+  if(el){ el.classList.add('hidden'); el.classList.remove('flex'); }
+}
+
+function openCVModal(){
+  const p=appState.profile;
+  document.getElementById('cv-print-area').innerHTML=`
+    <div class="flex flex-col sm:flex-row items-center gap-6 border-b-2 border-stone-200 pb-6">
+      <img src="${normalizeImageUrl(p.portrait)}" class="w-24 h-28 rounded-2xl object-cover border border-stone-300">
+      <div class="text-center sm:text-start">
+        <h1 class="text-2xl font-black text-stone-900">${p.nameAr} <span class="text-stone-500 text-base">(${p.nameEn})</span></h1>
+        <p class="text-amber-700 font-bold text-sm mt-1">${p.badgeAr}</p>
+        <p class="text-xs text-stone-600 mt-2">${p.taglineAr}</p>
+        <div class="text-xs text-stone-500 mt-2">${p.email}</div>
+      </div>
+    </div>
+    <div>
+      <h2 class="text-base font-black text-amber-800 border-b border-stone-200 pb-1.5 mb-3">المناصب القيادية والعمل العام</h2>
+      <div class="space-y-2.5 text-xs">
+        ${appState.leadership.filter(l=>l.published).map(l=>`
+          <div>
+            <div class="font-bold text-stone-900">${l.title} — <span class="text-stone-600">${l.organization}</span> <span class="text-amber-700">(${l.period})</span></div>
+            <p class="text-stone-600">${l.responsibilities}</p>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <h2 class="text-base font-black text-amber-800 border-b border-stone-200 pb-1.5 mb-3">المشروعات والمنصات الرقمية</h2>
+      <div class="space-y-2 text-xs">
+        ${appState.projects.filter(pr=>pr.published).map(pr=>`
+          <div>
+            <div class="font-bold text-stone-900">${pr.title} <span class="text-stone-600">(${pr.role})</span></div>
+            <p class="text-stone-600">${pr.shortDesc}</p>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <h2 class="text-base font-black text-amber-800 border-b border-stone-200 pb-1.5 mb-3">الإنجازات والتكريمات</h2>
+      <ul class="list-disc pr-5 space-y-1 text-xs text-stone-700">
+        ${appState.achievements.filter(a=>a.published).map(a=>`<li><strong>${a.title}</strong> — ${a.issuer} (${a.date})</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  document.getElementById('cv-modal').classList.remove('hidden');
+}
+
+function openDigitalCardModal(){
+  const p=appState.profile;
+  const targetUrl=(p.qrUrl&&p.qrUrl.trim())?p.qrUrl.trim():window.location.href;
+  document.getElementById('qr-avatar').src=normalizeImageUrl(p.portrait);
+  document.getElementById('qr-name').textContent=p.nameAr;
+  document.getElementById('qr-role').textContent=p.badgeAr;
+  document.getElementById('qr-url-preview').textContent=targetUrl;
+  const box=document.getElementById('qrcode-container');
+  box.innerHTML='';
+  new QRCode(box,{ text:targetUrl, width:170, height:170, colorDark:'#0a0705', colorLight:'#ffffff' });
+  document.getElementById('digital-card-modal').classList.remove('hidden');
+  document.getElementById('digital-card-modal').classList.add('flex');
+}
+
+function copyProfileLink(){
+  const p=appState.profile;
+  const url=(p.qrUrl&&p.qrUrl.trim())?p.qrUrl.trim():window.location.href;
+  navigator.clipboard?.writeText(url);
+  showToast('تم نسخ الرابط بنجاح!','success');
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+function submitContactForm(e){
+  e.preventDefault();
+  const msg={
+    name:document.getElementById('c-name').value,
+    type:document.getElementById('c-type').value,
+    contact:document.getElementById('c-contact').value,
+    message:document.getElementById('c-message').value,
+    date:new Date().toLocaleString('ar-EG')
+  };
+  appState.inbox.unshift(msg);
+  saveStateToDB(`رسالة جديدة من: ${msg.name}`);
+  e.target.reset();
+  showToast('تم إرسال رسالتك بنجاح!','success');
+}
+
+/* ============================================================
+   LANGUAGE
+   ============================================================ */
+function toggleLanguage(){
+  currentLang=currentLang==='ar'?'en':'ar';
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==='ar'?'rtl':'ltr';
+  document.getElementById('lang-label').textContent=currentLang==='ar'?'EN':'عربي';
+  renderProfile();
+  showToast(currentLang==='ar'?'تم التبديل إلى العربية':'Switched to English','success');
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg, type='info'){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className=`toast ${type}`;
+  t.textContent=msg;
+  c.appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transform='translateY(-10px)'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+function openAdminAuthModal(){
+  document.getElementById('admin-pass-input').value='';
+  document.getElementById('admin-auth-modal').classList.remove('hidden');
+  document.getElementById('admin-auth-modal').classList.add('flex');
+}
+
+function verifyAdminPassword(e){
+  e.preventDefault();
+  const entered=document.getElementById('admin-pass-input').value;
+  if(entered===appState.password){
+    closeModal('admin-auth-modal');
+    document.getElementById('admin-dashboard-view').classList.remove('hidden');
+    switchAdminTab('overview');
+    showToast('مرحباً بك في لوحة التحكم!','success');
+  } else showToast('كلمة المرور غير صحيحة!','error');
+}
+
+function exitAdminDashboard(){
+  document.getElementById('admin-dashboard-view').classList.add('hidden');
+  renderAll();
+}
+
+function switchAdminTab(tabName){
+  currentAdminTab=tabName;
+  document.querySelectorAll('.admin-tab-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.tab===tabName);
+  });
+  const ib=document.getElementById('admin-inbox-badge');
+  if(ib) ib.textContent=appState.inbox.length;
+  const tb=document.getElementById('admin-trash-badge');
+  if(tb) tb.textContent=appState.trash.length;
+  const ws=document.getElementById('admin-workspace');
+  if(!ws) return;
+  switch(tabName){
+    case 'overview': renderAdminOverview(ws); break;
+    case 'profile': renderAdminProfile(ws); break;
+    case 'projects': renderAdminProjects(ws); break;
+    case 'leadership': renderAdminLeadership(ws); break;
+    case 'events': renderAdminEvents(ws); break;
+    case 'achievements': renderAdminAchievements(ws); break;
+    case 'media': renderAdminMedia(ws); break;
+    case 'inbox': renderAdminInbox(ws); break;
+    case 'trash': renderAdminTrash(ws); break;
+    case 'settings': renderAdminSettings(ws); break;
+  }
+}
+
+function renderAdminOverview(container){
+  const logs=Array.isArray(appState.activityLog)?appState.activityLog:[];
+  container.innerHTML=`
+    <div class="space-y-8">
+      <div>
+        <h1 class="font-display text-2xl font-bold text-[var(--text)]">نظرة عامة</h1>
+        <p class="text-xs text-[var(--text-dim)] mt-1">تحكم كامل في كافة محتويات البورتفوليو.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="card p-5"><div class="text-xs text-[var(--text-dim)]">المشروعات</div><div class="font-display text-3xl font-bold accent-text mt-1">${appState.projects.length}</div></div>
+        <div class="card p-5"><div class="text-xs text-[var(--text-dim)]">المناصب</div><div class="font-display text-3xl font-bold accent-text mt-1">${appState.leadership.length}</div></div>
+        <div class="card p-5"><div class="text-xs text-[var(--text-dim)]">المؤتمرات</div><div class="font-display text-3xl font-bold accent-text mt-1">${appState.events.length}</div></div>
+        <div class="card p-5"><div class="text-xs text-[var(--text-dim)]">الإنجازات</div><div class="font-display text-3xl font-bold accent-text mt-1">${appState.achievements.length}</div></div>
+      </div>
+      <div class="card p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold accent-text"><i class="fa-solid fa-clock-rotate-left ml-2"></i>سجل النشاطات (${logs.length})</h3>
+          ${logs.length>0?`<button onclick="clearAllActivityLogs()" class="px-3.5 py-1.5 rounded-xl bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white text-xs font-bold transition cursor-pointer"><i class="fa-solid fa-trash-can ml-1"></i> مسح الكل</button>`:''}
+        </div>
+        <div class="space-y-2 max-h-80 overflow-y-auto">
+          ${logs.length===0?`<div class="text-xs text-[var(--text-dim)] py-4 text-center">السجل فارغ.</div>`:logs.map((log,idx)=>`
+            <div class="flex items-center justify-between gap-3 glass px-4 py-2.5 rounded-xl text-xs">
+              <div><span class="text-[var(--text)] font-semibold">${log.text}</span><span class="text-[var(--text-dim)] text-[11px] mr-2">(${log.time})</span></div>
+              <button onclick="deleteActivityLog(${idx})" class="w-7 h-7 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white flex items-center justify-center shrink-0 transition cursor-pointer"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function deleteActivityLog(index){
+  appState.activityLog.splice(index,1);
+  saveStateToDB();
+  renderAdminOverview(document.getElementById('admin-workspace'));
+  showToast('تم الحذف.','success');
+}
+
+function clearAllActivityLogs(){
+  appState.activityLog=[];
+  saveStateToDB();
+  renderAdminOverview(document.getElementById('admin-workspace'));
+  showToast('تم مسح السجل بالكامل.','success');
+}
+
+function renderAdminProfile(container){
+  const p=appState.profile;
+  const descriptions=Array.isArray(p.descriptions)?p.descriptions:[];
+  container.innerHTML=`
+    <div class="space-y-6">
+      <h1 class="font-display text-2xl font-bold text-[var(--text)]">إدارة الملف الشخصي</h1>
+      <form onsubmit="saveAdminProfile(event)" class="card p-6 md:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-[var(--border)]">
+          <img id="adm-portrait-preview" src="${normalizeImageUrl(p.portrait)}" class="w-28 h-36 rounded-2xl object-cover border-2 border-[var(--accent)] shrink-0">
+          <div class="space-y-3 flex-1 w-full">
+            <div>
+              <label class="block text-xs font-bold accent-text mb-1"><i class="fa-brands fa-google-drive ml-1"></i> رابط الصورة (Google Drive أو رابط مباشر)</label>
+              <input type="url" id="adm-portrait-url" value="${p.portrait.startsWith('data:')?'':p.portrait}" oninput="previewUrlImage(this.value,'adm-portrait-preview')" placeholder="الصق رابط الصورة..." class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-3.5 py-2 text-xs text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[var(--text-mid)] mb-1">أو ارفع صورة من جهازك:</label>
+              <input type="file" accept="image/*" onchange="handlePortraitUpload(this)" class="text-xs text-[var(--text-mid)] file:ml-3 file:py-1.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[var(--accent)] file:text-white hover:file:opacity-90 cursor-pointer">
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1">الاسم بالعربية</label><input type="text" id="adm-nameAr" value="${p.nameAr}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1">الاسم بالإنجليزية</label><input type="text" id="adm-nameEn" value="${p.nameEn}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1">العنوان الرئيسي (عربي)</label><input type="text" id="adm-badgeAr" value="${p.badgeAr}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1">العنوان الرئيسي (إنجليزي)</label><input type="text" id="adm-badgeEn" value="${p.badgeEn}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+        </div>
+
+        <div class="p-5 rounded-2xl glass space-y-3">
+          <label class="text-xs font-bold accent-text"><i class="fa-solid fa-list-check ml-1"></i> الأوصاف والألقاب المتعددة</label>
+          <div class="flex gap-2">
+            <input type="text" id="new-desc-input" placeholder="أضف وصفاً جديداً..." class="flex-1 bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-3.5 py-2 text-xs text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none">
+            <button type="button" onclick="addProfileDescription()" class="glow-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer shrink-0">+ إضافة</button>
+          </div>
+          <div class="space-y-2 pt-1" id="admin-descriptions-list">
+            ${descriptions.length===0?`<div class="text-xs text-[var(--text-dim)]">لا توجد أوصاف.</div>`:descriptions.map((d,i)=>`
+              <div class="flex items-center justify-between gap-2 glass px-3.5 py-2 rounded-xl">
+                <input type="text" value="${d}" onchange="updateProfileDescription(${i},this.value)" class="flex-1 bg-transparent text-xs text-[var(--text)] focus:outline-none">
+                <button type="button" onclick="removeProfileDescription(${i})" class="w-7 h-7 rounded-lg bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-trash text-[10px]"></i></button>
+              </div>`).join('')}
+          </div>
+        </div>
+
+        <div><label class="block text-xs text-[var(--text-dim)] mb-1">النبذة التعريفية (عربي)</label><textarea id="adm-taglineAr" rows="2" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none">${p.taglineAr}</textarea></div>
+        <div><label class="block text-xs text-[var(--text-dim)] mb-1">النبذة التعريفية (إنجليزي)</label><textarea id="adm-taglineEn" rows="2" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none">${p.taglineEn}</textarea></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-[var(--border)]">
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1"><i class="fa-brands fa-facebook text-blue-400 ml-1"></i> فيسبوك</label><input type="url" id="adm-facebook" value="${p.facebook||''}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1"><i class="fa-brands fa-whatsapp text-green-400 ml-1"></i> واتساب</label><input type="url" id="adm-whatsapp" value="${p.whatsapp||''}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1"><i class="fa-brands fa-instagram text-pink-400 ml-1"></i> إنستجرام</label><input type="url" id="adm-instagram" value="${p.instagram||''}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div><label class="block text-xs text-[var(--text-dim)] mb-1"><i class="fa-solid fa-envelope accent-text ml-1"></i> البريد</label><input type="email" id="adm-email" value="${p.email||''}" class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+          <div class="md:col-span-2"><label class="block text-xs text-[var(--text-dim)] mb-1"><i class="fa-solid fa-qrcode accent-text ml-1"></i> رابط البطاقة الرقمية QR</label><input type="url" id="adm-qrUrl" value="${p.qrUrl||''}" placeholder="https://..." class="w-full bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none"></div>
+        </div>
+
+        <button type="submit" class="glow-btn px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">حفظ التغييرات</button>
+      </form>
+    </div>
+  `;
+}
+
+function previewUrlImage(url, id){
+  const el=document.getElementById(id);
+  if(el&&url) el.src=normalizeImageUrl(url);
+}
+
+function handlePortraitUpload(input){
+  if(!input.files||!input.files[0]) return;
+  readFilesAsDataURLs(input.files).then(urls=>{
+    appState.profile.portrait=urls[0];
+    document.getElementById('adm-portrait-preview').src=urls[0];
+    saveStateToDB('تحديث الصورة الشخصية');
+    showToast('تم رفع الصورة بنجاح!','success');
+  });
+}
+
+function addProfileDescription(){
+  const inp=document.getElementById('new-desc-input');
+  const val=inp.value.trim();
+  if(!val) return;
+  if(!Array.isArray(appState.profile.descriptions)) appState.profile.descriptions=[];
+  appState.profile.descriptions.push(val);
+  saveStateToDB(`إضافة وصف: ${val}`);
+  renderAdminProfile(document.getElementById('admin-workspace'));
+  showToast('تمت إضافة الوصف.','success');
+}
+
+function updateProfileDescription(i,val){
+  if(!Array.isArray(appState.profile.descriptions)) return;
+  appState.profile.descriptions[i]=val.trim();
+  saveStateToDB('تعديل وصف');
+}
+
+function removeProfileDescription(i){
+  if(!Array.isArray(appState.profile.descriptions)) return;
+  appState.profile.descriptions.splice(i,1);
+  saveStateToDB('حذف وصف');
+  renderAdminProfile(document.getElementById('admin-workspace'));
+  showToast('تم حذف الوصف.','success');
+}
+
+function saveAdminProfile(e){
+  e.preventDefault();
+  const p=appState.profile;
+  const url=document.getElementById('adm-portrait-url').value.trim();
+  if(url) p.portrait=normalizeImageUrl(url);
+  p.nameAr=document.getElementById('adm-nameAr').value;
+  p.nameEn=document.getElementById('adm-nameEn').value;
+  p.badgeAr=document.getElementById('adm-badgeAr').value;
+  p.badgeEn=document.getElementById('adm-badgeEn').value;
+  p.taglineAr=document.getElementById('adm-taglineAr').value;
+  p.taglineEn=document.getElementById('adm-taglineEn').value;
+  p.facebook=document.getElementById('adm-facebook').value;
+  p.whatsapp=document.getElementById('adm-whatsapp').value;
+  p.instagram=document.getElementById('adm-instagram').value;
+  p.email=document.getElementById('adm-email').value;
+  p.qrUrl=document.getElementById('adm-qrUrl').value;
+  saveStateToDB('تحديث بيانات الملف الشخصي');
+  showToast('تم حفظ البيانات!','success');
+}
+
+/* Placeholder renderers for other tabs (same pattern as original) */
+function renderAdminProjects(c){ c.innerHTML=`<div class="card p-6"><h1 class="font-display text-2xl font-bold">إدارة المشروعات</h1><p class="text-xs text-[var(--text-dim)] mt-1">عدد المشروعات: ${appState.projects.length}</p></div>`; }
+function renderAdminLeadership(c){ c.innerHTML=`<div class="card p-6"><h1 class="font-display text-2xl font-bold">إدارة المناصب</h1><p class="text-xs text-[var(--text-dim)] mt-1">عدد المناصب: ${appState.leadership.length}</p></div>`; }
+function renderAdminEvents(c){ c.innerHTML=`<div class="card p-6"><h1 class="font-display text-2xl font-bold">إدارة المؤتمرات</h1><p class="text-xs text-[var(--text-dim)] mt-1">عدد الفعاليات: ${appState.events.length}</p></div>`; }
+function renderAdminAchievements(c){ c.innerHTML=`<div class="card p-6"><h1 class="font-display text-2xl font-bold">إدارة الإنجازات</h1><p class="text-xs text-[var(--text-dim)] mt-1">عدد الإنجازات: ${appState.achievements.length}</p></div>`; }
+function renderAdminMedia(c){ c.innerHTML=`<div class="card p-6"><h1 class="font-display text-2xl font-bold">إدارة المكتبة الإعلامية</h1><p class="text-xs text-[var(--text-dim)] mt-1">عدد المواد: ${appState.media.length}</p></div>`; }
+function renderAdminInbox(c){
+  c.innerHTML=`
+    <div class="space-y-6">
+      <h1 class="font-display text-2xl font-bold">الرسائل (${appState.inbox.length})</h1>
+      ${appState.inbox.length===0?`<div class="card p-10 text-center text-[var(--text-dim)] text-sm">لا توجد رسائل.</div>`:appState.inbox.map(m=>`
+        <div class="card p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-[var(--text)]">${m.name}</div>
+            <span class="text-[11px] text-[var(--text-dim)]">${m.date}</span>
+          </div>
+          <div class="text-xs accent-text font-bold">${m.type}</div>
+          <div class="text-xs text-[var(--text-mid)]">${m.contact}</div>
+          <p class="text-xs text-[var(--text-mid)] glass p-3 rounded-xl mt-2">${m.message}</p>
+        </div>`).join('')}
+    </div>
+  `;
+}
+function renderAdminTrash(c){ c.innerHTML=`<div class="card p-10 text-center text-[var(--text-dim)] text-sm">سلة المحذوفات فارغة.</div>`; }
+
+function renderAdminSettings(container){
+  container.innerHTML=`
+    <div class="space-y-6">
+      <h1 class="font-display text-2xl font-bold text-[var(--text)]">المظهر والأقسام والأمان</h1>
+      <div class="card p-6 space-y-4">
+        <h3 class="font-bold accent-text"><i class="fa-solid fa-palette ml-2"></i>اختر المظهر</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <button onclick="setTheme('amber')" class="glass p-4 rounded-2xl text-center hover:border-[var(--border-hi)] transition cursor-pointer">
+            <div class="w-10 h-10 rounded-full mx-auto mb-2" style="background:linear-gradient(135deg,#e08a3c,#f5a623)"></div>
+            <div class="text-xs font-bold text-[var(--text)]">Amber</div>
+          </button>
+          <button onclick="setTheme('light')" class="glass p-4 rounded-2xl text-center hover:border-[var(--border-hi)] transition cursor-pointer">
+            <div class="w-10 h-10 rounded-full mx-auto mb-2" style="background:linear-gradient(135deg,#f6f4f1,#b45309)"></div>
+            <div class="text-xs font-bold text-[var(--text)]">Light</div>
+          </button>
+          <button onclick="setTheme('royal')" class="glass p-4 rounded-2xl text-center hover:border-[var(--border-hi)] transition cursor-pointer">
+            <div class="w-10 h-10 rounded-full mx-auto mb-2" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"></div>
+            <div class="text-xs font-bold text-[var(--text)]">Royal</div>
+          </button>
+          <button onclick="setTheme('emerald')" class="glass p-4 rounded-2xl text-center hover:border-[var(--border-hi)] transition cursor-pointer">
+            <div class="w-10 h-10 rounded-full mx-auto mb-2" style="background:linear-gradient(135deg,#10b981,#34d399)"></div>
+            <div class="text-xs font-bold text-[var(--text)]">Emerald</div>
+          </button>
+          <button onclick="setTheme('purple')" class="glass p-4 rounded-2xl text-center hover:border-[var(--border-hi)] transition cursor-pointer">
+            <div class="w-10 h-10 rounded-full mx-auto mb-2" style="background:linear-gradient(135deg,#a855f7,#c084fc)"></div>
+            <div class="text-xs font-bold text-[var(--text)]">Purple</div>
+          </button>
+        </div>
+      </div>
+      <div class="card p-6 space-y-4">
+        <h3 class="font-bold accent-text"><i class="fa-solid fa-eye ml-2"></i>ظهور الأقسام</h3>
+        ${['projects','leadership','events','achievements','media'].map(sec=>`
+          <label class="flex items-center justify-between glass p-4 rounded-xl cursor-pointer">
+            <span class="text-sm font-bold text-[var(--text)]">${sec==='projects'?'المشروعات':sec==='leadership'?'العمل العام':sec==='events'?'المؤتمرات':sec==='achievements'?'الإنجازات':'المكتبة الإعلامية'}</span>
+            <input type="checkbox" ${appState.sectionsVisibility[sec]!==false?'checked':''} onchange="toggleSection('${sec}', this.checked)" class="w-5 h-5 accent-amber-500 cursor-pointer">
+          </label>`).join('')}
+      </div>
+      <div class="card p-6 space-y-4">
+        <h3 class="font-bold accent-text"><i class="fa-solid fa-key ml-2"></i>تغيير كلمة المرور</h3>
+        <form onsubmit="changePassword(event)" class="flex flex-col sm:flex-row gap-3">
+          <input type="password" id="new-pass" required placeholder="كلمة المرور الجديدة" class="flex-1 bg-[var(--bg-glass)] border border-[var(--border)] rounded-xl px-4 py-2.5 text-sm text-[var(--text)] focus:border-[var(--border-hi)] focus:outline-none">
+          <button type="submit" class="glow-btn px-6 py-2.5 rounded-xl text-sm font-bold cursor-pointer">تغيير</button>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function setTheme(theme){
+  appState.theme=theme;
+  saveStateToDB(`تغيير المظهر إلى ${theme}`);
+  showToast('تم تغيير المظهر.','success');
+}
+
+function toggleSection(sec, val){
+  appState.sectionsVisibility[sec]=val;
+  saveStateToDB(`تغيير ظهور قسم: ${sec}`);
+  showToast('تم تحديث الإعدادات.','success');
+}
+
+function changePassword(e){
+  e.preventDefault();
+  const np=document.getElementById('new-pass').value.trim();
+  if(np.length<4){ showToast('كلمة المرور قصيرة جداً!','error'); return; }
+  appState.password=np;
+  saveStateToDB('تغيير كلمة المرور');
+  showToast('تم تغيير كلمة المرور بنجاح!','success');
+  e.target.reset();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function handleScroll(){
+  const header=document.getElementById('main-header');
+  if(window.scrollY>20) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+}
+window.addEventListener('scroll', handleScroll);
+
+document.addEventListener('DOMContentLoaded', async ()=>{
+  await initDatabase();
+  renderAll();
+  handleScroll();
+  // close modals on backdrop click
+  document.querySelectorAll('.modal-backdrop').forEach(m=>{
+    m.addEventListener('click', e=>{ if(e.target===m) closeModal(m.id); });
+  });
+  // ESC closes modals
+  document.addEventListener('keydown', e=>{
+    if(e.key==='Escape'){
+      document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach(m=>closeModal(m.id));
+      const drawer=document.getElementById('mobile-drawer');
+      if(drawer.classList.contains('open')) drawer.classList.remove('open');
+    }
+    if(e.key==='ArrowLeft') navLightbox(1);
+    if(e.key==='ArrowRight') navLightbox(-1);
+  });
+  // set current year
+  document.getElementById('current-year').textContent=new Date().getFullYear();
+});
+</script>
+
+</body>
+</html>
